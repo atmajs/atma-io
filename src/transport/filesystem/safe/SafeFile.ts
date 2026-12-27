@@ -19,6 +19,7 @@ export class SafeFile {
     private content: string | Buffer;
     private pending: string | Buffer;
     private busy = false;
+    private reading: Promise<void> = Promise.resolve();
     private pathBak = this.path + '.bak';
     private pathFilename = this.path.substring(this.path.lastIndexOf('/') + 1);
 
@@ -40,11 +41,15 @@ export class SafeFile {
         throw new Error('Not implemented')
     }
 
-    public writeAsync (data: string | Buffer) {
+    public writeAsync (data: string | Buffer, opts?: { threadSafe?: boolean }) {
         if (data == null) {
             throw new Error(`Empty data`);
         }
 
+        // A read may have created the shared instance before the first writer.
+        if (opts?.threadSafe && this.lockOutProc == null) {
+            this.lockOutProc = new LockFile(this.path);
+        }
         this.content = data;
 
         let dfr = new class_Dfr;
@@ -63,19 +68,26 @@ export class SafeFile {
         this.writeInner(data);
         return dfr;
     }
-    public async readAsync (encoding: 'utf8' | string = 'utf8'): Promise<string | Buffer> {
+    public async readAsync (encoding: 'utf8' | string = 'utf8', opts?: { threadSafe?: boolean }): Promise<string | Buffer> {
+        if (opts?.threadSafe && this.lockOutProc == null) {
+            this.lockOutProc = new LockFile(this.path);
+        }
         if (this.busy) {
             return this.pending ?? this.content;
         }
-        await this.lockOutProc?.acquire();
-        try {
-            let content = await this.readInner(encoding);
-            return content;
-        } catch (error) {
-            throw error;
-        } finally {
-            this.lockOutProc?.release();
-        }
+        let read = this.reading.then(async () => {
+            let lock = this.lockOutProc;
+            await lock?.acquire();
+            try {
+                return await this.readInner(encoding);
+            } finally {
+                await lock?.release();
+            }
+        });
+        // Serialize disk reads/recovery and make a subsequent writer wait for them.
+        // The tail deliberately resolves without retaining the read result.
+        this.reading = read.then(() => {}, () => {});
+        return read;
     }
 
     private async readInner (encoding: 'utf8' | string): Promise<string | Buffer> {
@@ -103,12 +115,18 @@ export class SafeFile {
 
     private async writeInner (data: string | Buffer) {
         let v = this.version;
+        let error: Error = null;
+        let lock: LockFile;
+        let acquired = false;
         try {
-
-            await this.lockOutProc?.acquire();
+            await this.reading;
+            lock = this.lockOutProc;
+            await lock?.acquire();
+            acquired = true;
             await cb_toPromise(FileFsTransport.saveAsync, this.pathBak, data, null);
 
-            let { error } = await cb_toPromiseTuple(FileFsTransport.renameAsync, this.pathBak, this.pathFilename);
+            let result = await cb_toPromiseTuple(FileFsTransport.renameAsync, this.pathBak, this.pathFilename);
+            error = result.error;
             if (Errno.isPermission(error)) {
                 // Sometimes system may lock the file for short period, so retry
                 const RETRIES = 10;
@@ -127,23 +145,31 @@ export class SafeFile {
             if (Errno.isNotFound(error)) {
                 // If the "saveAsync" was succeeded and *.bak not exists, means was the race condition
                 // Ignore the error
-            } else {
+            } else if (error != null) {
                 throw error;
             }
-            this.callWriteListeners(v, null);
-        } catch (error) {
+            error = null;
+        } catch (err) {
+            error = err;
+        } finally {
+            try {
+                if (acquired) {
+                    await lock?.release();
+                }
+            } catch (err) {
+                error = error ?? err;
+            }
             this.errored = error;
             this.callWriteListeners(v, error);
-        } finally {
             if (this.pending == null) {
+                this.content = null;
+                this.pending = null;
                 this.busy = false;
-                this.lockOutProc?.release();
                 this.lockInProc.resolve();
                 return;
             }
             let next = this.pending;
             this.pending = null;
-            this.lockOutProc?.release();
             this.writeInner(next);
         }
     }

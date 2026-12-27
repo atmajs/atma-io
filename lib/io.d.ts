@@ -384,6 +384,7 @@ declare module 'atma-io/transport/custom' {
         exists(path: any): boolean;
         existsAsync(path: any, cb: TCallback<boolean>): any;
         read(path: any, encoding?: any): string | Buffer;
+        readAsync(path: any, encoding: any, cb: TCallback<string | Buffer>, options?: IOperationOptions & IFileOptionsBase): any;
         readAsync(path: any, encoding: any, cb: TCallback<string | Buffer>): any;
         readRange(path: any, offset: any, limit: any, encoding?: any): string | Buffer;
         readRangeAsync(path: any, offset: any, limit: any, encoding: any, cb: TCallback<string | Buffer>): any;

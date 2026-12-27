@@ -1,0 +1,311 @@
+{
+  "node": "v26.13.1",
+  "platform": "win32",
+  "measuredOn": "2026-12-27",
+  "runs": {
+    "baseline": {
+      "files": 1000,
+      "bytesPerFile": 1048576,
+      "cached": false,
+      "totalBytes": 1048576000,
+      "durationMs": 2691.6434000000004,
+      "initial": {
+        "rss": 41824256,
+        "heapTotal": 8785920,
+        "heapUsed": 5643176,
+        "external": 2261139,
+        "arrayBuffers": 144047
+      },
+      "peak": {
+        "rss": 1175793664,
+        "heapTotal": 1062768640,
+        "heapUsed": 1055124128,
+        "external": 76706469,
+        "arrayBuffers": 44183931
+      },
+      "retained": {
+        "rss": 1106034688,
+        "heapTotal": 1062768640,
+        "heapUsed": 1054915576,
+        "external": 2258519,
+        "arrayBuffers": 144047
+      },
+      "retainedHeapDelta": 1049272400,
+      "registrySize": null,
+      "checkpoints": [
+        {
+          "files": 250,
+          "memory": {
+            "rss": 340746240,
+            "heapTotal": 271953920,
+            "heapUsed": 267811712,
+            "external": 32142572,
+            "arrayBuffers": 18494006
+          },
+          "registrySize": null
+        },
+        {
+          "files": 500,
+          "memory": {
+            "rss": 624398336,
+            "heapTotal": 535121920,
+            "heapUsed": 530589568,
+            "external": 50492421,
+            "arrayBuffers": 29503977
+          },
+          "registrySize": null
+        },
+        {
+          "files": 750,
+          "memory": {
+            "rss": 904839168,
+            "heapTotal": 799338496,
+            "heapUsed": 793414024,
+            "external": 66220863,
+            "arrayBuffers": 38941095
+          },
+          "registrySize": null
+        },
+        {
+          "files": 1000,
+          "memory": {
+            "rss": 1114779648,
+            "heapTotal": 1062768640,
+            "heapUsed": 1055124872,
+            "external": 11171316,
+            "arrayBuffers": 5911182
+          },
+          "registrySize": null
+        }
+      ]
+    },
+    "fixed": {
+      "files": 1000,
+      "bytesPerFile": 1048576,
+      "cached": false,
+      "totalBytes": 1048576000,
+      "durationMs": 3737.1362,
+      "initial": {
+        "rss": 51593216,
+        "heapTotal": 8785920,
+        "heapUsed": 5646704,
+        "external": 2261139,
+        "arrayBuffers": 144047
+      },
+      "peak": {
+        "rss": 156684288,
+        "heapTotal": 38260736,
+        "heapUsed": 35712720,
+        "external": 75133638,
+        "arrayBuffers": 43659654
+      },
+      "retained": {
+        "rss": 80572416,
+        "heapTotal": 8785920,
+        "heapUsed": 5133192,
+        "external": 2258519,
+        "arrayBuffers": 144047
+      },
+      "retainedHeapDelta": -513512,
+      "registrySize": 0,
+      "checkpoints": [
+        {
+          "files": 250,
+          "memory": {
+            "rss": 100163584,
+            "heapTotal": 17207296,
+            "heapUsed": 13691000,
+            "external": 21656944,
+            "arrayBuffers": 12202594
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 500,
+          "memory": {
+            "rss": 124370944,
+            "heapTotal": 26681344,
+            "heapUsed": 23580840,
+            "external": 45249607,
+            "arrayBuffers": 26358271
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 750,
+          "memory": {
+            "rss": 101900288,
+            "heapTotal": 9838592,
+            "heapUsed": 6375056,
+            "external": 46822680,
+            "arrayBuffers": 17969729
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 1000,
+          "memory": {
+            "rss": 107208704,
+            "heapTotal": 19312640,
+            "heapUsed": 16152552,
+            "external": 27948312,
+            "arrayBuffers": 15348300
+          },
+          "registrySize": 0
+        }
+      ]
+    },
+    "fixed-2000": {
+      "files": 2000,
+      "bytesPerFile": 1048576,
+      "cached": false,
+      "totalBytes": 2097152000,
+      "durationMs": 7580.2134,
+      "initial": {
+        "rss": 51548160,
+        "heapTotal": 8785920,
+        "heapUsed": 5646680,
+        "external": 2261139,
+        "arrayBuffers": 144047
+      },
+      "peak": {
+        "rss": 157188096,
+        "heapTotal": 38522880,
+        "heapUsed": 35741528,
+        "external": 75657915,
+        "arrayBuffers": 44183931
+      },
+      "retained": {
+        "rss": 81244160,
+        "heapTotal": 9048064,
+        "heapUsed": 5161184,
+        "external": 2258519,
+        "arrayBuffers": 144047
+      },
+      "retainedHeapDelta": -485496,
+      "registrySize": 0,
+      "checkpoints": [
+        {
+          "files": 500,
+          "memory": {
+            "rss": 127791104,
+            "heapTotal": 27471872,
+            "heapUsed": 24674232,
+            "external": 47871014,
+            "arrayBuffers": 27931124
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 1000,
+          "memory": {
+            "rss": 107798528,
+            "heapTotal": 19574784,
+            "heapUsed": 16169424,
+            "external": 27948312,
+            "arrayBuffers": 15348300
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 1500,
+          "memory": {
+            "rss": 103141376,
+            "heapTotal": 18522112,
+            "heapUsed": 15076072,
+            "external": 24278327,
+            "arrayBuffers": 13775439
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 2000,
+          "memory": {
+            "rss": 86900736,
+            "heapTotal": 11153408,
+            "heapUsed": 7486808,
+            "external": 6977051,
+            "arrayBuffers": 2765475
+          },
+          "registrySize": 0
+        }
+      ]
+    },
+    "fixed-cached": {
+      "files": 1000,
+      "bytesPerFile": 1048576,
+      "cached": true,
+      "totalBytes": 1048576000,
+      "durationMs": 3713.5043,
+      "initial": {
+        "rss": 51564544,
+        "heapTotal": 8261632,
+        "heapUsed": 5646816,
+        "external": 2261139,
+        "arrayBuffers": 144047
+      },
+      "peak": {
+        "rss": 154935296,
+        "heapTotal": 37994496,
+        "heapUsed": 35454528,
+        "external": 74085062,
+        "arrayBuffers": 42611078
+      },
+      "retained": {
+        "rss": 81039360,
+        "heapTotal": 9572352,
+        "heapUsed": 5795384,
+        "external": 2258519,
+        "arrayBuffers": 144047
+      },
+      "retainedHeapDelta": 148568,
+      "registrySize": 0,
+      "checkpoints": [
+        {
+          "files": 250,
+          "memory": {
+            "rss": 97284096,
+            "heapTotal": 15101952,
+            "heapUsed": 11681104,
+            "external": 17462684,
+            "arrayBuffers": 9056888
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 500,
+          "memory": {
+            "rss": 147865600,
+            "heapTotal": 35364864,
+            "heapUsed": 32596416,
+            "external": 67269417,
+            "arrayBuffers": 38941095
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 750,
+          "memory": {
+            "rss": 119746560,
+            "heapTotal": 25362432,
+            "heapUsed": 22035056,
+            "external": 40006793,
+            "arrayBuffers": 23212565
+          },
+          "registrySize": 0
+        },
+        {
+          "files": 1000,
+          "memory": {
+            "rss": 148615168,
+            "heapTotal": 36941824,
+            "heapUsed": 34161536,
+            "external": 68842270,
+            "arrayBuffers": 40513948
+          },
+          "registrySize": 0
+        }
+      ]
+    }
+  }
+}

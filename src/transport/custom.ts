@@ -35,6 +35,8 @@ export interface IFileTransport {
     exists(path): boolean
     existsAsync(path, cb: TCallback<boolean>)
     read(path, encoding?): string | Buffer
+    readAsync(path, encoding, cb: TCallback<string | Buffer>, options?: IOperationOptions & IFileOptionsBase)
+    // Keep callback-last inference for cb_toPromise and existing transports.
     readAsync(path, encoding, cb: TCallback<string | Buffer>)
     readRange(path, offset, limit, encoding?): string | Buffer
     readRangeAsync(path, offset, limit, encoding, cb: TCallback<string | Buffer>)

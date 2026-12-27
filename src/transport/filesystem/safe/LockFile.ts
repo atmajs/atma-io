@@ -102,11 +102,14 @@ export class LockFile {
 
         let dfr = new class_Dfr;
         if (this.fd != null) {
-            fs.close(this.fd, () => {});
-            fs.unlink(this.pathLock, () => {
-                dfr.resolve();
+            let fd = this.fd;
+            this.fd = null;
+            fs.close(fd, () => {
+                fs.unlink(this.pathLock, () => {
+                    dfr.resolve();
+                });
             });
-            return;
+            return dfr;
         }
         dfr.resolve();
         return dfr;

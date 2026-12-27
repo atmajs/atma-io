@@ -94,7 +94,7 @@ export async function file_readAsync(
     options: IOperationOptions | IFileSettings,
     preprocessAsync: TPreprocessBufferAsync
 ): Promise<string | Buffer> {
-    let transport = getFileTransportForPath(path);
+    let transport = getFileTransportForPath(path, options);
     let content: string | Buffer;
     if (transport.version === 2) {
         content = await transport.readAsync(
@@ -103,11 +103,10 @@ export async function file_readAsync(
             , options
         );
     } else {
-        content = await cb_toPromise(
-            transport.readAsync
-            , path
-            , preprocessAsync == null ? encoding : null
-        );
+        const reader = transport;
+        content = await cb_toPromise<string | Buffer, []>(cb => reader.readAsync(
+            path, preprocessAsync == null ? encoding : null, cb, options
+        ));
     }
     if (preprocessAsync != null) {
         content = await delegateReadOnComplete(preprocessAsync, content, encoding);
